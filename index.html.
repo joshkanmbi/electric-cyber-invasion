@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d12">
+<meta name="description" content="Explore a curated Tesla and Cybertruck catalogue from Electric Cyber Invasion. Request current availability and pricing.">
+<title>Electric Cyber Invasion | Tesla & Cybertruck Catalogue</title>
+<style>
+:root{--bg:#080d12;--panel:#101923;--panel2:#0c141c;--text:#f4f8fb;--muted:#9eacb9;--blue:#64d7ff;--line:rgba(255,255,255,.12);--green:#a6f2d1}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-weight:900;letter-spacing:.09em;font-size:14px}.brand b{color:var(--blue);font-size:20px;margin-right:8px}.navlinks{display:flex;gap:26px;color:var(--muted);font-size:13px}.navlinks a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--blue);background:var(--blue);color:#061018;padding:13px 18px;border-radius:5px;font-weight:800;font-size:13px;letter-spacing:.02em;cursor:pointer}.btn.secondary{background:transparent;color:var(--text);border-color:var(--line)}.btn:hover{filter:brightness(1.08)}
+.hero{padding:86px 0 62px;display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}.hero h1{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-.055em;margin:18px 0}.hero h1 span{color:var(--blue)}.hero p{color:var(--muted);max-width:510px;line-height:1.8;font-size:15px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.hero-art{min-height:360px;border:1px solid var(--line);border-radius:10px;background:radial-gradient(ellipse at 55% 60%,rgba(58,160,202,.23),transparent 55%),linear-gradient(145deg,#172633,#080d12 65%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}.hero-art:before{content:"";position:absolute;width:78%;height:34%;border:1px solid rgba(100,215,255,.28);border-radius:50%;transform:rotate(-12deg);bottom:16%;box-shadow:0 0 50px rgba(100,215,255,.12)}.vehicle-shape{font-size:clamp(80px,14vw,160px);filter:drop-shadow(0 22px 22px #000);z-index:1}.art-label{position:absolute;bottom:20px;left:22px;color:#b6c8d5;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.notice{border:1px solid rgba(100,215,255,.24);background:rgba(100,215,255,.06);padding:14px 17px;border-radius:6px;color:#c9d9e4;font-size:12px;line-height:1.6;margin:0 0 34px}.section{padding:50px 0}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:24px}.section h2{font-size:32px;letter-spacing:-.04em;margin:8px 0}.section-head p{color:var(--muted);font-size:13px;max-width:430px;line-height:1.6;margin:0}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.filter{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:9px 14px;font-size:12px;cursor:pointer}.filter.active,.filter:hover{border-color:var(--blue);color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.car{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:.2s}.car:hover{transform:translateY(-3px);border-color:rgba(100,215,255,.5)}.car-visual{height:180px;background:radial-gradient(ellipse at 50% 78%,rgba(100,215,255,.18),transparent 58%),linear-gradient(135deg,#1b2a36,#0b1118);display:flex;align-items:center;justify-content:center;font-size:78px;position:relative}.car-visual small{position:absolute;top:13px;left:13px;background:#071018;border:1px solid var(--line);padding:6px 8px;color:var(--blue);font-size:9px;letter-spacing:.12em}.car-body{padding:18px}.car-body h3{margin:0 0 6px;font-size:18px}.sub{color:var(--muted);font-size:12px}.specs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.specs span{border:1px solid var(--line);padding:6px 8px;border-radius:4px;color:#c4d0d9;font-size:10px}.car-body .btn{width:100%;margin-top:4px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{background:var(--panel2);border:1px solid var(--line);padding:22px;border-radius:7px}.step strong{color:var(--blue);font-size:12px;letter-spacing:.15em}.step h3{font-size:17px;margin:12px 0 7px}.step p{color:var(--muted);font-size:13px;line-height:1.65;margin:0}
+.inquiry{display:grid;grid-template-columns:.8fr 1.2fr;gap:32px;background:linear-gradient(130deg,#12212d,#0b1118);border:1px solid var(--line);border-radius:10px;padding:30px;margin:35px 0 70px}.inquiry h2{font-size:30px;line-height:1.05;margin:12px 0}.inquiry p{color:var(--muted);font-size:13px;line-height:1.7}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#c8d5de}.field input,.field select,.field textarea{width:100%;background:#080f16;color:white;border:1px solid var(--line);border-radius:5px;padding:12px;font:inherit;font-size:13px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}.field textarea{min-height:82px;resize:vertical}.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.result{display:none;margin-top:14px;padding:14px;border:1px solid rgba(166,242,209,.35);background:rgba(166,242,209,.06);border-radius:5px;color:#d7f6e9;font-size:12px;line-height:1.6}.result.show{display:block}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:11px;line-height:1.7}.footrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.tiny{max-width:760px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:58px 0 38px;gap:25px}.hero-art{min-height:250px}.grid{grid-template-columns:repeat(2,1fr)}.inquiry{grid-template-columns:1fr}.navlinks{gap:12px}.navlinks a:not(:last-child){display:none}}
+@media(max-width:540px){.wrap{width:min(100% - 28px,1160px)}nav{height:66px}.brand{font-size:11px}.navlinks{font-size:11px}.grid,.how{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:8px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero h1{font-size:48px}.inquiry{padding:20px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<nav>
+  <a class="brand" href="#"><b>⚡</b>ELECTRIC CYBER INVASION</a>
+  <div class="navlinks"><a href="#catalogue">Catalogue</a><a href="#process">How it works</a><a href="#inquiry">Request pricing</a></div>
+  <a class="btn secondary" href="https://www.tiktok.com/@teslainvasionn" target="_blank" rel="noopener">TikTok ↗</a>
+</nav>
+</header>
+<main>
+<section class="wrap hero">
+  <div>
+    <div class="eyebrow">Independent vehicle catalogue · USA</div>
+    <h1>FIND YOUR<br><span>ELECTRIC</span><br>FUTURE.</h1>
+    <p>Explore the Tesla lineup and Cybertruck. Choose the vehicle you’re interested in and request current availability and pricing directly from our team.</p>
+    <div class="actions"><a class="btn" href="#catalogue">Explore the catalogue</a><a class="btn secondary" href="https://www.tiktok.com/@teslainvasionn" target="_blank" rel="noopener">Visit TikTok ↗</a></div>
+  </div>
+  <div class="hero-art" aria-label="Electric vehicle themed artwork"><div class="vehicle-shape">⚡</div><div class="art-label">Electric Cyber Invasion · Drive the future</div></div>
+</section>
+<section class="wrap"><div class="notice"><strong>Catalogue notice:</strong> Vehicles shown are illustrative catalogue entries, not confirmed inventory or offers for sale. Availability, specifications, model year, condition, location and pricing must be confirmed individually before any purchase decision.</div></section>
+<section class="wrap section" id="catalogue">
+  <div class="section-head"><div><div class="eyebrow">Explore the lineup</div><h2>Choose your Tesla.</h2></div><p>Browse the model range, then request the latest details for the vehicle that interests you.</p></div>
+  <div class="filters" role="group" aria-label="Filter vehicles"><button class="filter active" data-filter="all">All vehicles</button><button class="filter" data-filter="sedan">Sedans</button><button class="filter" data-filter="suv">SUVs</button><button class="filter" data-filter="truck">Cybertruck</button></div>
+  <div class="grid" id="cars">
+    <article class="car" data-type="sedan"><div class="car-visual"><small>CATALOGUE</small>🚘</div><div class="car-body"><h3>Model S</h3><div class="sub">All-electric luxury sedan</div><div class="specs"><span>Premium sedan</span><span>Dual / Plaid variants</span></div><button class="btn secondary choose" data-model="Tesla Model S">Request availability & pricing</button></div></article>
+    <article class="car" data-type="sedan"><div class="car-visual"><small>CATALOGUE</small>🚗</div><div class="car-body"><h3>Model 3</h3><div class="sub">All-electric sedan</div><div class="specs"><span>Compact sedan</span><span>Multiple trims</span></div><button class="btn secondary choose" data-model="Tesla Model 3">Request availability & pricing</button></div></article>
+    <article class="car" data-type="suv"><div class="car-visual"><small>CATALOGUE</small>🚙</div><div class="car-body"><h3>Model X</h3><div class="sub">All-electric premium SUV</div><div class="specs"><span>Three-row options</span><span>Falcon Wing doors</span></div><button class="btn secondary choose" data-model="Tesla Model X">Request availability & pricing</button></div></article>
+    <article class="car" data-type="suv"><div class="car-visual"><small>CATALOGUE</small>🚙</div><div class="car-body"><h3>Model Y</h3><div class="sub">All-electric mid-size SUV</div><div class="specs"><span>Versatile SUV</span><span>Multiple trims</span></div><button class="btn secondary choose" data-model="Tesla Model Y">Request availability & pricing</button></div></article>
+    <article class="car" data-type="truck"><div class="car-visual"><small>CATALOGUE</small>🛻</div><div class="car-body"><h3>Cybertruck</h3><div class="sub">All-electric pickup truck</div><div class="specs"><span>Pickup</span><span>Multiple configurations</span></div><button class="btn secondary choose" data-model="Tesla Cybertruck">Request availability & pricing</button></div></article>
+  </div>
+</section>
+<section class="wrap section" id="process">
+  <div class="section-head"><div><div class="eyebrow">Simple and direct</div><h2>How it works.</h2></div></div>
+  <div class="how">
+    <div class="step"><strong>01 / EXPLORE</strong><h3>Choose a vehicle</h3><p>Browse the catalogue and select the Tesla model or Cybertruck you want to know more about.</p></div>
+    <div class="step"><strong>02 / ENQUIRE</strong><h3>Request details</h3><p>Send an inquiry with your preferred model, contact details and any questions about pricing or availability.</p></div>
+    <div class="step"><strong>03 / CONNECT</strong><h3>Continue the conversation</h3><p>Use the TikTok profile link to contact @teslainvasionn and discuss verified vehicle details.</p></div>
+  </div>
+</section>
+<section class="wrap" id="inquiry">
+  <div class="inquiry">
+    <div><div class="eyebrow">Your next step</div><h2>Request availability & pricing.</h2><p>Tell us which vehicle you’re interested in. This page prepares an inquiry message for you to copy and send through TikTok. Submitting here does not automatically send or store your details.</p><a class="btn secondary" href="https://www.tiktok.com/@teslainvasionn" target="_blank" rel="noopener">Open @teslainvasionn ↗</a></div>
+    <div>
+      <form id="requestForm">
+        <div class="formgrid">
+          <div class="field"><label for="name">Your name *</label><input id="name" name="name" required placeholder="Full name"></div>
+          <div class="field"><label for="contact">Email or phone *</label><input id="contact" name="contact" required placeholder="How can we reach you?"></div>
+          <div class="field"><label for="model">Vehicle of interest *</label><select id="model" name="model" required><option value="">Select a vehicle</option><option>Tesla Model S</option><option>Tesla Model 3</option><option>Tesla Model X</option><option>Tesla Model Y</option><option>Tesla Cybertruck</option></select></div>
+          <div class="field"><label for="year">Preferred model year</label><input id="year" name="year" placeholder="e.g. 2024 or newer"></div>
+          <div class="field full"><label for="message">Questions or preferences</label><textarea id="message" name="message" placeholder="Tell us about your preferred trim, budget, condition or anything else."></textarea></div>
+        </div>
+        <div class="form-actions"><button class="btn" type="submit">Prepare my inquiry</button><button class="btn secondary" type="button" id="copyBtn" disabled>Copy inquiry</button></div>
+        <div class="result" id="result" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap footrow"><div><strong style="color:#eef7fc;letter-spacing:.12em">ELECTRIC ⚡ CYBER INVASION</strong><div>Independent vehicle catalogue · USA</div></div><div class="tiny">Electric Cyber Invasion is an independent vehicle inquiry page and is not affiliated with, endorsed by, or sponsored by Tesla, Inc. Tesla and Cybertruck names are used only to identify the vehicles. Catalogue entries are illustrative. No vehicle availability, price, delivery, warranty or financing is guaranteed; verify all details and seller credentials before sending money or entering an agreement.</div></div></footer>
+<script>
+const tiktok='https://www.tiktok.com/@teslainvasionn';
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ document.querySelectorAll('.car').forEach(card=>card.style.display=(btn.dataset.filter==='all'||card.dataset.type===btn.dataset.filter)?'':'none');
+}));
+document.querySelectorAll('.choose').forEach(btn=>btn.addEventListener('click',()=>{
+ document.getElementById('model').value=btn.dataset.model;document.getElementById('inquiry').scrollIntoView({behavior:'smooth'});
+}));
+let inquiryText='';
+const result=document.getElementById('result'),copyBtn=document.getElementById('copyBtn');
+document.getElementById('requestForm').addEventListener('submit',e=>{
+ e.preventDefault();const d=new FormData(e.target);
+ inquiryText=`Hello Electric Cyber Invasion, I would like to request current availability and pricing.\n\nName: ${d.get('name')}\nContact: ${d.get('contact')}\nVehicle: ${d.get('model')}\nPreferred model year: ${d.get('year')||'No preference stated'}\nQuestions/preferences: ${d.get('message')||'None stated'}\n\nPlease share verified availability, vehicle details, location and total pricing.`;
+ result.classList.add('show');result.innerHTML='Your inquiry is ready. Copy it, then open TikTok and send it to <strong>@teslainvasionn</strong>. This form has not sent your information.';
+ copyBtn.disabled=false;
+});
+copyBtn.addEventListener('click',async()=>{
+ if(!inquiryText)return;
+ try{await navigator.clipboard.writeText(inquiryText);copyBtn.textContent='Copied ✓';}
+ catch(err){const area=document.createElement('textarea');area.value=inquiryText;document.body.appendChild(area);area.select();document.execCommand('copy');area.remove();copyBtn.textContent='Copied ✓';}
+});
+</script>
+</body>
+</html>
